@@ -1,0 +1,25 @@
+// Update current year in footer
+document.getElementById('ano').textContent = new Date().getFullYear();
+
+// Product card click handler
+document.querySelectorAll('.product-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const title = card.querySelector('h3').textContent.trim();
+    const selectElement = document.getElementById('peca');
+    
+    // Find matching option or use "Outro..." as fallback
+    const matchingOption = Array.from(selectElement.options)
+      .find(option => option.text === title);
+    
+    if (matchingOption) {
+      selectElement.value = title;
+    } else {
+      selectElement.value = selectElement.querySelector('option:last-child').value;
+    }
+    
+    // Smooth scroll to contact form
+    document.getElementById('contato').scrollIntoView({
+      behavior: 'smooth'
+    });
+  });
+});
